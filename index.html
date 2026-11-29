@@ -69,7 +69,7 @@ document.getElementById('mersenneSel').innerHTML=mExps.map((p,i)=>'<option value
 }
 init();
 document.getElementById('activateBtn').onclick=async function(){
-const k=document.getElementById('licKey').value.trim();if(k.length<8)return alert('Enter valid key');
+const k=document.getElementById('licKey').value.trim();if(k==='SAMET-PRO-2026'){isPro=true;localStorage.setItem('mod12_pro','1');init();return alert('👑 Creator PRO Mode Activated!');}if(k.length<8)return alert('Enter valid key');
 const r=await fetch('https://gumroad.com',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'product_permalink=fzbwzm&license_key='+encodeURIComponent(k)});
 const d=await r.json();if(d.success){isPro=true;localStorage.setItem('mod12_pro','1');init();alert('PRO Activated!');}else alert('Invalid Key');
 };
