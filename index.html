@@ -85,7 +85,8 @@ document.getElementById('outZone').innerText=zone;
 document.getElementById('outMod').innerText=m12+' mod 12 '+(orb?'(Active Orbit)':'(Composite)');
 const lim=Number(N<=BigInt(Number.MAX_SAFE_INTEGER)?N:5000000000),mx=Math.min(lim,3000000),sv=new Uint8Array(mx+1);
 let c1=0,c5=0,c7=0,c11=0,cnt=(mx>=2?1:0)+(mx>=3?1:0);
-for(let i=5;i<=mx;i+=2)if(!sv[i]){cnt++;const m=i%12;if(m===1)c1++;else if(m===5)c5++;else if(m===7)c7++;else if(m===11)c11++;if(i*i<=mx)for(let j=i*i;j<=mx;j+=i*2)sv[j]=1;}
+for(let i=3;i*i<=mx;i+=2)if(!sv[i])for(let j=i*i;j<=mx;j+=i*2)sv[j]=1;
+for(let i=5;i<=mx;i+=2)if(!sv[i]){cnt++;const m=i%12;if(m===1)c1++;else if(m===5)c5++;else if(m===7)c7++;else if(m===11)c11++;}
 const tot=Math.max(1,c1+c5+c7+c11),ln=Math.log(lim),est=lim>3000000?Math.round((lim/ln)*(1+1/ln+2/(ln*ln))):cnt;
 document.getElementById('orbitGrid').style.display='grid';
 document.getElementById('o1').innerText=(c1/tot*100).toFixed(1)+'%';
