@@ -76,7 +76,7 @@ const d=await r.json();if(d.success){isPro=true;localStorage.setItem('mod12_pro'
 function bigSqrt(n){if(n<=1n)return n;let x=1n<<(BigInt(n.toString(2).length+1)>>1n);while(true){let y=(x+n/x)>>1n;if(y>=x)break;x=y;}return(x*x<n)?x+1n:x;}
 document.getElementById('runBtn').onclick=function(){
 const raw=document.getElementById('numInput').value.replace(/[^0-9]/g,'');if(!raw)return;
-const N=BigInt(raw);if(!isPro&&N>10000000n)return alert('Free limit is 10,000,000. Unlock PRO for 5B+!');
+const N=BigInt(raw);if(!isPro&&N>10000000n)return alert('Free limit is 10,000,000. Unlock PRO for unlimited digits!');
 const b=bigSqrt(N),F=(b*b)-N,tF=3n*F;
 const zone=tF>(4n*b)-2n?'3b - 2 (Zone 3)':(tF>(2n*b)-1n?'3b - 1 (Zone 2)':'3b (Zone 1)');
 const m12=Number(N%12n),orb=(m12===1||m12===5||m12===7||m12===11);
@@ -84,18 +84,18 @@ document.getElementById('outB').innerText=b.toString().slice(0,20);
 document.getElementById('outF').innerText=F.toString().slice(0,20);
 document.getElementById('outZone').innerText=zone;
 document.getElementById('outMod').innerText=m12+' mod 12 '+(orb?'(Active Orbit)':'(Composite)');
-const lim=Number(N<=BigInt(Number.MAX_SAFE_INTEGER)?N:5000000000),mx=Math.min(lim,3000000),sv=new Uint8Array(mx+1);
+const mx=N<=3000000n?Number(N):3000000,sv=new Uint8Array(mx+1);
 let c1=0,c5=0,c7=0,c11=0,cnt=(mx>=2?1:0)+(mx>=3?1:0);
 for(let i=3;i*i<=mx;i+=2)if(!sv[i])for(let j=i*i;j<=mx;j+=i*2)sv[j]=1;
 for(let i=5;i<=mx;i+=2)if(!sv[i]){cnt++;const m=i%12;if(m===1)c1++;else if(m===5)c5++;else if(m===7)c7++;else if(m===11)c11++;}
-const tot=Math.max(1,c1+c5+c7+c11),ln=Math.log(lim),est=lim>3000000?Math.round((lim/ln)*(1+1/ln+2/(ln*ln))):cnt;
+const tot=Math.max(1,c1+c5+c7+c11),sN=N.toString(),ln=sN.length<=15?Math.log(Number(N)):(sN.length-1)*Math.LN10+Math.log(Number(sN.slice(0,15))/1e14),est=N<=3000000n?cnt.toLocaleString():(N<=9007199254740991n?Math.round((Number(N)/ln)*(1+1/ln+2/(ln*ln))).toLocaleString():'~10^'+(sN.length-1-Math.log10(ln)).toFixed(2)+' ('+sN.length+' digits)');
 document.getElementById('orbitGrid').style.display='grid';
 document.getElementById('o1').innerText=(c1/tot*100).toFixed(1)+'%';
 document.getElementById('o5').innerText=(c5/tot*100).toFixed(1)+'%';
 document.getElementById('o7').innerText=(c7/tot*100).toFixed(1)+'%';
 document.getElementById('o11').innerText=(c11/tot*100).toFixed(1)+'%';
-document.getElementById('primeStats').innerHTML='Prime Count π(N): <strong>'+est.toLocaleString()+'</strong> | Closure: <strong>'+(F===0n?'Exact Square':'Gnomon Partial')+'</strong>';
-csvData='N,Root_b,Residual_F,Zone,Mod12,Primes\n'+raw+','+b+','+F+',"'+zone+'",'+m12+','+est;
+document.getElementById('primeStats').innerHTML='Prime Count π(N): <strong>'+est+'</strong> | Closure: <strong>'+(F===0n?'Exact Square':'Gnomon Partial')+'</strong>';
+csvData='N,Root_b,Residual_F,Zone,Mod12,Primes\n'+raw+','+b+','+F+',"'+zone+'",'+m12+',"'+est+'"';
 };
 document.getElementById('scanMersenne').onclick=function(){
 const p=parseInt(document.getElementById('mersenneSel').value),o=document.getElementById('mersenneOut');o.style.display='block';
