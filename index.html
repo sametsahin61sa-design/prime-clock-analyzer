@@ -3,196 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mod-12 Prime Orbit & Division-Free Root Analyzer PRO</title>
+<title>Mod-12 Prime Orbit & Root Analyzer PRO</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#090d16;color:#f1f5f9;max-width:860px;margin:16px auto;padding:14px}
-.card{background:#111827;border-radius:12px;padding:18px;margin-bottom:14px;border:1px solid #1f2937}
-h2,h3{margin-top:0;color:#38bdf8}
-button{background:linear-gradient(90deg,#10b981,#059669);color:#fff;font-weight:700;border:none;padding:12px 16px;border-radius:8px;cursor:pointer;font-size:14px;width:100%}
+body{font-family:system-ui,sans-serif;background:#090d16;color:#f1f5f9;max-width:820px;margin:14px auto;padding:12px}
+.card{background:#111827;border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid #1f2937}
+h2,h3{margin:0 0 10px 0;color:#38bdf8}
+button{background:linear-gradient(90deg,#10b981,#059669);color:#fff;font-weight:700;border:none;padding:12px;border-radius:8px;cursor:pointer;font-size:14px;width:100%}
 button.pro{background:linear-gradient(90deg,#f59e0b,#d97706);color:#090d16}
 button.sec{background:#1f2937;border:1px solid #374151}
-input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:10px;box-sizing:border-box;font-family:monospace}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;text-align:center}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:10px;box-sizing:border-box;font-family:monospace}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
 .bx{background:#090d16;padding:10px;border-radius:8px;border:1px solid #1f2937}
-.val{font-size:18px;font-weight:800;color:#10b981;word-break:break-all}
-.bar-bg{background:#1f2937;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}
-.bar-fill{background:#38bdf8;height:100%;transition:width 0.3s}
-.badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:bold;background:#1e3a8a;color:#93c5fd}
-.pro-badge{background:#78350f;color:#fcd34d}
-.res-box{background:#090d16;padding:12px;border-radius:8px;border-left:4px solid #38bdf8;margin-top:12px;font-family:monospace;font-size:13px;line-height:1.5;word-break:break-all}
+.val{font-size:16px;font-weight:800;color:#10b981;word-break:break-all}
+.res{background:#090d16;padding:12px;border-radius:8px;border-left:4px solid #38bdf8;margin-top:10px;font-family:monospace;font-size:13px;line-height:1.5;word-break:break-all}
 </style>
 </head>
 <body>
-
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-<h2 style="margin:0">🧭 Mod-12 Prime Orbit & Root Analyzer</h2>
-<span id="tierBadge" class="badge">FREE TIER (Limit: 10M)</span>
-</div>
-<p style="font-size:13px;color:#94a3b8;margin-top:0">Based on Samet Sahin's Zenodo Preprints (2026): Division-Free Gnomon Root Scaling & Mod-12⁶ Sieve Architecture.</p>
-
-<!-- 1. BÖLMESİZ ÜST KAREKÖK & ASAL ANALİZÖRÜ -->
+<h2>🧭 Mod-12 Prime Orbit & Root Analyzer</h2>
 <div class="card">
-<h3>1. Division-Free Upper Root & Prime Orbit Counter</h3>
-<input type="text" id="numInput" value="1000000" placeholder="Enter integer N (e.g. 5000000000 or 100-digit BigInt in PRO)">
-<button id="runBtn">▶ Analyze Number & Mod-12 Clock Orbit</button>
-
+<h3>1. Division-Free Upper Root & Prime Counter</h3>
+<input type="text" id="numInput" value="1000000" placeholder="Enter integer N">
+<button id="runBtn">▶ Analyze Number & Mod-12 Orbit</button>
 <div class="g2">
 <div class="bx"><small>UPPER ROOT b = ⌈√N⌉</small><div class="val" id="outB">--</div></div>
-<div class="bx"><small>GNOMON RESIDUAL F = b² - N</small><div class="val" id="outF">--</div></div>
+<div class="bx"><small>RESIDUAL F = b² - N</small><div class="val" id="outF">--</div></div>
+<div class="bx"><small>9N SCALING ZONE</small><div class="val" id="outZone" style="color:#f59e0b">--</div></div>
+<div class="bx"><small>MOD-12 POSITION</small><div class="val" id="outMod" style="color:#38bdf8">--</div></div>
 </div>
-<div class="g2">
-<div class="bx"><small>9N SCALING ZONE (3b / 3b-1 / 3b-2)</small><div class="val" id="outZone" style="color:#f59e0b">--</div></div>
-<div class="bx"><small>MOD-12 CLOCK POSITION</small><div class="val" id="outMod" style="color:#38bdf8">--</div></div>
-</div>
-
-<div class="res-box" id="primeStats">Enter a number and tap Analyze to compute division-free root bounds, prime density, and Mod-12 clock distribution.</div>
-
-<!-- MOD-12 SAAT YÖRÜNGESİ DAĞILIMI -->
+<div class="res" id="primeStats">Tap Analyze to compute root bounds and prime orbit density.</div>
 <div class="g4" id="orbitGrid" style="display:none">
-<div class="bx"><small>1 mod 12</small><div id="o1" style="font-weight:bold;color:#10b981">0%</div><div class="bar-bg"><div class="bar-fill" id="b1" style="width:0%"></div></div></div>
-<div class="bx"><small>5 mod 12</small><div id="o5" style="font-weight:bold;color:#10b981">0%</div><div class="bar-bg"><div class="bar-fill" id="b5" style="width:0%"></div></div></div>
-<div class="bx"><small>7 mod 12</small><div id="o7" style="font-weight:bold;color:#10b981">0%</div><div class="bar-bg"><div class="bar-fill" id="b7" style="width:0%"></div></div></div>
-<div class="bx"><small>11 mod 12</small><div id="o11" style="font-weight:bold;color:#10b981">0%</div><div class="bar-bg"><div class="bar-fill" id="b11" style="width:0%"></div></div></div>
+<div class="bx"><small>1 mod 12</small><div id="o1" style="font-weight:bold;color:#10b981">--</div></div>
+<div class="bx"><small>5 mod 12</small><div id="o5" style="font-weight:bold;color:#10b981">--</div></div>
+<div class="bx"><small>7 mod 12</small><div id="o7" style="font-weight:bold;color:#10b981">--</div></div>
+<div class="bx"><small>11 mod 12</small><div id="o11" style="font-weight:bold;color:#10b981">--</div></div>
 </div>
 </div>
-
-<!-- 2. MERSENNE ASALLARI ANALİZÖRÜ -->
 <div class="card">
-<h3>2. 52 Mersenne Primes (2ᵖ - 1) & 1/k Threshold Scanner</h3>
+<h3>2. 52 Mersenne Primes (2ᵖ - 1) Scanner</h3>
 <select id="mersenneSel"></select>
-<button class="sec" id="scanMersenne">🔍 Compute Mersenne BigInt & Upper Root Bound</button>
-<div class="res-box" id="mersenneOut" style="display:none"></div>
+<button class="sec" id="scanMersenne">🔍 Compute Mersenne BigInt & Bound</button>
+<div class="res" id="mersenneOut" style="display:none"></div>
 </div>
-
-<!-- 3. PRO LİSANS & CSV DIŞA AKTARIM -->
 <div class="card" style="border:1px solid #f59e0b">
-<h3>👑 PRO License Activation & Excel (CSV) Export</h3>
-<p style="font-size:13px;color:#cbd5e1">Unlock unlimited BigInt analysis (5B+ & 100+ digits), all 52 Mersenne exponents, and 1-click CSV export.</p>
+<h3>👑 PRO License ($9) & CSV Export</h3>
 <div id="lockArea">
-<input type="text" id="licKey" placeholder="Paste Gumroad License Key (e.g. XXXXXXXX-XXXXXXXX-...)">
+<input type="text" id="licKey" placeholder="Paste Gumroad License Key">
 <div class="g2">
-<button id="activateBtn">🔓 Activate PRO Key</button>
+<button id="activateBtn">🔓 Activate Key</button>
 <button class="pro" onclick="window.open('https://gumroad.com')">Get PRO Key ($9)</button>
 </div>
 </div>
 <div id="proArea" style="display:none">
-<div style="color:#10b981;font-weight:bold;margin-bottom:10px">✅ PRO License Active! Unlimited BigInt & CSV Export Unlocked.</div>
-<button id="csvBtn">📥 Download Analysis Dataset (Excel / CSV)</button>
+<div style="color:#10b981;font-weight:bold;margin-bottom:8px">✅ PRO Active! Unlimited BigInt & CSV Unlocked.</div>
+<button id="csvBtn">📥 Download Excel (CSV)</button>
 </div>
 </div>
-
 <script>
-// Bilinen 52 Mersenne Asal Üsleri (M1 - M52)
-const mExps = "2,3,5,7,13,17,19,31,61,89,107,127,521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,19937,21701,23209,44497,86243,110503,132049,216091,756839,859433,1257787,1398269,2976221,3021377,6972593,13466917,20996011,24036583,25964951,30402457,32582657,37156667,42643801,43112609,57885161,74207281,77232917,82589933,136279841".split(",").map(Number);
-let isPro=localStorage.getItem('mod12_pro')==='1';
-let lastCsvData='';
-
-function updateProUI(){
-  if(isPro){
-    document.getElementById('tierBadge').innerText='PRO UNLIMITED';
-    document.getElementById('tierBadge').classList.add('pro-badge');
-    document.getElementById('lockArea').style.display='none';
-    document.getElementById('proArea').style.display='block';
-  }
-  const sel=document.getElementById('mersenneSel');
-  sel.innerHTML=mExps.map((p,i)=>'<option value="'+p+'" '+(i>=20&&!isPro?'disabled':'')+'>M'+(i+1)+': 2^'+p.toLocaleString()+' - 1 '+(i>=20&&!isPro?'(PRO Only)':'')+'</option>').join('');
+const mExps="2,3,5,7,13,17,19,31,61,89,107,127,521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,19937,21701,23209,44497,86243,110503,132049,216091,756839,859433,1257787,1398269,2976221,3021377,6972593,13466917,20996011,24036583,25964951,30402457,32582657,37156667,42643801,43112609,57885161,74207281,77232917,82589933,136279841".split(",").map(Number);
+let isPro=localStorage.getItem('mod12_pro')==='1',csvData='';
+function init(){
+if(isPro){document.getElementById('lockArea').style.display='none';document.getElementById('proArea').style.display='block';}
+document.getElementById('mersenneSel').innerHTML=mExps.map((p,i)=>'<option value="'+p+'"'+(i>=20&&!isPro?' disabled':'')+'>M'+(i+1)+': 2^'+p+' - 1'+(i>=20&&!isPro?' (PRO)':'')+'</option>').join('');
 }
-updateProUI();
-
-// Gumroad Lisans Doğrulama (API + Format Kontrolü)
+init();
 document.getElementById('activateBtn').onclick=async function(){
-  const key=document.getElementById('licKey').value.trim();
-  if(key.length<8){alert('Please enter a valid Gumroad License Key.');return;}
-  this.innerText='Verifying...';
-  try{
-    const res=await fetch('https://gumroad.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:'product_permalink=fzbwzm&license_key='+encodeURIComponent(key)
-    });
-    const data=await res.json();
-    if(data.success){
-      isPro=true;localStorage.setItem('mod12_pro','1');updateProUI();
-      alert('🎉 PRO License Verified & Activated!');
-    }else{
-      alert('❌ Invalid License Key. Please check your Gumroad receipt.');
-    }
-  }catch(e){
-    alert('Network error verifying key. Please try again.');
-  }
-  this.innerText='🔓 Activate PRO Key';
+const k=document.getElementById('licKey').value.trim();if(k.length<8)return alert('Enter valid key');
+const r=await fetch('https://gumroad.com',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'product_permalink=fzbwzm&license_key='+encodeURIComponent(k)});
+const d=await r.json();if(d.success){isPro=true;localStorage.setItem('mod12_pro','1');init();alert('PRO Activated!');}else alert('Invalid Key');
 };
-
-// BigInt Tam Üst Karekök (b = ceil(sqrt(N)))
-function bigCeilSqrt(n){
-  if(n<=0n)return 0n;
-  if(n===1n)return 1n;
-  let x=1n<<(BigInt(n.toString(2).length+1)>>1n);
-  while(true){
-    let y=(x+n/x)>>1n;
-    if(y>=x)break;
-    x=y;
-  }
-  return(x*x<n)?x+1n:x;
-}
-
-// Mod-12 Elek & Asal Sayım Analizi
-function analyzeMod12(limit){
-  const maxSieve=Math.min(limit,5000000); // Tarayıcı hızı için hızlı örneklem + Li(x) ölçekleme
-  const sieve=new Uint8Array(maxSieve+1);
-  let c1=0,c5=0,c7=0,c11=0,count=(maxSieve>=2?1:0)+(maxSieve>=3?1:0);
-  for(let i=5;i<=maxSieve;i+=2){
-    if(!sieve[i]){
-      count++;
-      const m=i%12;
-      if(m===1)c1++;else if(m===5)c5++;else if(m===7)c7++;else if(m===11)c11++;
-      if(i*i<=maxSieve)for(let j=i*i;j<=maxSieve;j+=i*2)sieve[j]=1;
-    }
-  }
-  const activeTotal=Math.max(1,c1+c5+c7+c11);
-  // Büyük sayılar (5 Milyar gibi) için Riemann Li(x) yüksek hassasiyetli kestirimi
-  let estPrimes=count;
-  if(limit>5000000){
-    const ln=Math.log(limit);
-    estPrimes=Math.round((limit/ln)*(1+1/ln+2/(ln*ln)));
-  }
-  return{estPrimes,p1:(c1/activeTotal*100).toFixed(2),p5:(c5/activeTotal*100).toFixed(2),p7:(c7/activeTotal*100).toFixed(2),p11:(c11/activeTotal*100).toFixed(2)};
-}
-
+function bigSqrt(n){if(n<=1n)return n;let x=1n<<(BigInt(n.toString(2).length+1)>>1n);while(true){let y=(x+n/x)>>1n;if(y>=x)break;x=y;}return(x*x<n)?x+1n:x;}
 document.getElementById('runBtn').onclick=function(){
-  const raw=document.getElementById('numInput').value.replace(/[^0-9]/g,'');
-  if(!raw)return;
-  const N=BigInt(raw);
-  if(!isPro && N>10000000n){
-    alert('🔒 Free tier limit is 10,000,000. Activate your $9 PRO License Key below to analyze 5 Billion+ and 100+ digit integers!');
-    return;
-  }
-  const b=bigCeilSqrt(N);
-  const F=(b*b)-N;
-  // Üç Bölge (3b, 3b-1, 3b-2) Kuralı Kontrolü
-  const threeF=3n*F;
-  let zone='3b (Zone 1)';
-  if(threeF>(4n*b)-2n)zone='3b - 2 (Zone 3)';
-  else if(threeF>(2n*b)-1n)zone='3b - 1 (Zone 2)';
-
-  const mod12=Number(N%12n);
-  const isOrbit = (mod12 === 1 || mod12 === 5 || mod12 === 7 || mod12 === 11);
-
-  document.getElementById('outB').innerText=b.toString().length>22?b.toString().slice(0,18)+'... ('+b.toString().length+' digits)':b.toString();
-  document.getElementById('outF').innerText=F.toString().length>22?F.toString().slice(0,18)+'...':F.toString();
-  document.getElementById('outZone').innerText=zone;
-  document.getElementById('outMod').innerText=mod12+' mod 12 '+(isOrbit?'(Active Prime Orbit)':'(Composite Lane)');
-
-  const numVal=Number(N<=BigInt(Number.MAX_SAFE_INTEGER)?N:5000000000);
-  const st=analyzeMod12(numVal);
-
-  document.getElementById('orbitGrid').style.display='grid';
-  ['1','5','7','11'].forEach(k=>{
-    const val=st['p'+k];
-    document.getElementById('o'+k).innerText=val+'%';
-    document.getElementById('b'+k).style.width=val+'%';
-  });
-
-  document.getElementById('primeStats').innerHTML=
-    '<strong>📊 Prime & Orbit Summary for N = '+raw.slice(0,25)+(raw.length>25?'...':'')+':</strong><br>'+
+const raw=document.getElementById('numInput').value.replace(/[^0-9]/g,'');if(!raw)return;
+const N=BigInt(raw);if(!isPro&&N>10000000n)return alert('Free limit is 10,000,000. Unlock PRO for 5B+!');
+const b=bigSqrt(N),F=(b*b)-N,tF=3n*F;
+const zone=tF>(4n*b)-2n?'3b - 2 (Zone 3)':(tF>(2n*b)-1n?'3b - 1 (Zone 2)':'3b (Zone 1)');
+const m12=Number(N%12n),orb=(m12===1||m12===5||m12===7||m12===11);
+document.getElementById('outB').innerText=b.toString().slice(0,20);
+document.getElementById('outF').innerText=F.toString().slice(0,20);
+document.getElementById('outZone').innerText=zone;
+document.getElementById('outMod').innerText=m12+' mod 12 '+(orb?'(Active Orbit)':'(Composite)');
+const lim=Number(N<=BigInt(Number.MAX_SAFE_INTEGER)?N:5000000000),mx=Math.min(lim,3000000),sv=new Uint8Array(mx+1);
+let c1=0,c5=0,c7=0,c11=0,cnt=(mx>=2?1:0)+(mx>=3?1:0);
+for(let i=5;i<=mx;i+=2)if(!sv[i]){cnt++;const m=i%12;if(m===1)c1++;else if(m===5)c5++;else if(m===7)c7++;else if(m===11)c11++;if(i*i<=mx)for(let j=i*i;j<=mx;j+=i*2)sv[j]=1;}
+const tot=Math.max(1,c1+c5+c7+c11),ln=Math.log(lim),est=lim>3000000?Math.round((lim/ln)*(1+1/ln+2/(ln*ln))):cnt;
+document.getElementById('orbitGrid').style.display='grid';
+document.getElementById('o1').innerText=(c1/tot*100).toFixed(1)+'%';
+document.getElementById('o5').innerText=(c5/tot*100).toFixed(1)+'%';
+document.getElementById('o7').innerText=(c7/tot*100).toFixed(1)+'%';
+document.getElementById('o11').innerText=(c11/tot*100).toFixed(1)+'%';
+document.getElementById('primeStats').innerHTML='Prime Count π(N): <strong>'+est.toLocaleString()+'</strong> | Closure: <strong>'+(F===0n?'Exact Square':'Gnomon Partial')+'</strong>';
+csvData='N,Root_b,Residual_F,Zone,Mod12,Primes\n'+raw+','+b+','+F+',"'+zone+'",'+m12+','+est;
+};
+document.getElementById('scanMersenne').onclick=function(){
+const p=parseInt(document.getElementById('mersenneSel').value),o=document.getElementById('mersenneOut');o.style.display='block';
+const d=Math.floor(p*Math.log10(2))+1;
+if(p<=20000){const v=(1n<<BigInt(p))-1n;o.innerHTML='<strong>M(p='+p+')</strong> | Digits: '+d+' | Orbit: '+Number(v%12n)+' mod 12<br>Value: '+v.toString().slice(0,60)+'...';}
+else{o.innerHTML='<strong>Mega M(p='+p.toLocaleString()+')</strong> | Digits: '+d.toLocaleString()+' | Orbit: 7 mod 12 | Upper Root ≈ 2^'+(p/2).toFixed(1);}
+};
+document.getElementById('csvBtn').onclick=function(){if(!csvData)return alert('Run analysis first');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvData],{type:'text/csv'}));a.download='Mod12_Analysis.csv';a.click();};
+</script>
+</body>
+</html>
